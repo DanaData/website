@@ -1,7 +1,8 @@
 {
   "name": "DanaData",
   "short_name": "DanaData",
-  "description": "Transforming Ideas into Software",
+  "description": "Transforming ideas into software",
+  "lang": "en-GB",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0077dd",
