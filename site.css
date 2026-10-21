@@ -160,7 +160,7 @@ h1, h2, h3, h4 { color: var(--dd-ink); letter-spacing: -0.02em; }
 .dd-section-soft { background: var(--dd-bg-soft); }
 .dd-section-head { max-width: 640px; margin: 0 auto 3rem; text-align: center; }
 .dd-kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dd-blue); }
-.dd-section-head h2 { margin: 0.5rem 0 0.75rem; font-size: clamp(1.9rem, 3.5vw, 2.6rem); font-weight: 800; }
+.dd-section-head h2 { margin: 0.5rem 0 0.75rem; font-size: clamp(1.9rem, 3.5vw, 2.6rem); font-weight: 800; text-wrap: balance; }
 .dd-section-head p { font-size: 1.1rem; color: var(--dd-muted); }
 
 /* Products */
@@ -208,6 +208,35 @@ h1, h2, h3, h4 { color: var(--dd-ink); letter-spacing: -0.02em; }
 }
 .dd-service h3 { font-size: 1.15rem; font-weight: 700; }
 .dd-service p { margin: 0; color: var(--dd-muted); line-height: 1.6; }
+
+/* How we work */
+.dd-steps { list-style: none; padding: 0; margin-bottom: 0; }
+.dd-step { position: relative; }
+/* Dashed line from each step's number to the next one (four across only) */
+.dd-step::after {
+  content: '';
+  position: absolute;
+  top: 21px;
+  left: 60px;
+  right: calc(16px - var(--bs-gutter-x));
+  border-top: 2px dashed rgba(0, 119, 221, 0.3);
+}
+.dd-steps li:last-child .dd-step::after { display: none; }
+.dd-step-num {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background: var(--dd-blue);
+  box-shadow: 0 6px 16px rgba(0, 119, 221, 0.25);
+  color: #fff;
+  font-weight: 700;
+}
+.dd-step h3 { font-size: 1.15rem; font-weight: 700; }
+.dd-step p { margin: 0; color: var(--dd-muted); line-height: 1.6; }
 
 /* Why DanaData */
 .dd-point { display: flex; gap: 1rem; }
@@ -294,6 +323,7 @@ h1, h2, h3, h4 { color: var(--dd-ink); letter-spacing: -0.02em; }
   .dd-stack { margin-top: 0.5rem; }
   .dd-stack-card + .dd-stack-card { margin-left: 1.5rem; margin-right: 0; }
   .dd-header .navbar-collapse { padding: 0.75rem 0; }
+  .dd-step::after { display: none; }
 }
 
 @media (max-width: 575.98px) {
